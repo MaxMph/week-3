@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://3iejq3gcjx1h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_usrwm"]
+albedo_color = Color(0.396078, 0.796078, 0.94902, 0.52549)
+
+[sub_resource type="SphereMesh" id="SphereMesh_usrwm"]
+material = SubResource("StandardMaterial3D_usrwm")
+
+[sub_resource type="Curve" id="Curve_hhyet"]
+_data = [Vector2(0, 1), 0.0, -1.91374, 0, 0, Vector2(1, 0), -0.170477, 0.0, 0, 0]
+point_count = 2
+
+[node name="Node3D" type="CPUParticles3D"]
+emitting = false
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_usrwm")
+direction = Vector3(0, 0, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
+damping_min = 18.0
+damping_max = 20.0
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+scale_amount_curve = SubResource("Curve_hhyet")

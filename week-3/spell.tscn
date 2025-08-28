@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://2l8t25qxav15"]
+
+[ext_resource type="Script" uid="uid://3f8n172hdevs" path="res://spell.gd" id="1_35i8j"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3u4xl"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_35i8j"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cmwj5"]
+transparency = 1
+albedo_color = Color(0.206509, 0.721353, 1, 0.607843)
+
+[node name="spell" type="Node3D"]
+script = ExtResource("1_35i8j")
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(0.71213, 0, 0, 0, 0.71213, 0, 0, 0, 0.71213, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_3u4xl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D"]
+mesh = SubResource("SphereMesh_35i8j")
+surface_material_override/0 = SubResource("StandardMaterial3D_cmwj5")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 18.0
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

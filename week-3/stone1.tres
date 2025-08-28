@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://difvovco2lscm"]
+
+[ext_resource type="Texture2D" uid="uid://crgekbt57l4ty" path="res://stone-mountain-rock-256x256.jpg" id="1_rxuwy"]
+
+[resource]
+albedo_texture = ExtResource("1_rxuwy")
+uv1_scale = Vector3(0.21, 0.21, 0.21)
+uv1_triplanar = true
