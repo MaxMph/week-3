@@ -1,0 +1,90 @@
+[gd_scene load_steps=13 format=3 uid="uid://duhfmtkqjq3wi"]
+
+[ext_resource type="PackedScene" uid="uid://ctj20xpv1rlu0" path="res://test.tscn" id="1_88gup"]
+[ext_resource type="Script" uid="uid://ksmn0puhl7lu" path="res://room.gd" id="1_bisa2"]
+[ext_resource type="Script" uid="uid://ca0if4ye5dohs" path="res://room_cam.gd" id="2_4o3f6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bisa2"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_4o3f6"]
+sky_material = SubResource("ProceduralSkyMaterial_bisa2")
+
+[sub_resource type="Environment" id="Environment_v5vuv"]
+background_mode = 2
+sky = SubResource("Sky_4o3f6")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bisa2"]
+size = Vector2(1, 0.6)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_88gup"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v5vuv"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_88gup")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_v5vuv"]
+radius = 0.123024
+
+[sub_resource type="SphereMesh" id="SphereMesh_ka7wq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x5k2b"]
+albedo_color = Color(0.812391, 0.202045, 2.88785e-07, 1)
+
+[node name="room" type="Node3D"]
+script = ExtResource("1_bisa2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_v5vuv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+script = ExtResource("2_4o3f6")
+
+[node name="Camera3D" type="Camera3D" parent="head"]
+
+[node name="RayCast3D" type="RayCast3D" parent="head/Camera3D"]
+target_position = Vector3(0, 0, -2)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.41089, 0)
+size = Vector3(20, 0.178, 20)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85233, -0.0483522)
+size = Vector3(4, 1, 1.15479)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0302535, -0.258983)
+size = Vector3(1.12, 0.775, 0.926)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.0741285, 0.215568)
+mesh = SubResource("PlaneMesh_bisa2")
+surface_material_override/0 = SubResource("StandardMaterial3D_v5vuv")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+own_world_3d = true
+gui_disable_input = true
+size = Vector2i(1000, 600)
+
+[node name="test" parent="SubViewport" instance=ExtResource("1_88gup")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." groups=["power_button"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.521172, -0.311222, 0.173763)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("SphereShape3D_v5vuv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(0.147422, 0, 0, 0, 0.147422, 0, 0, 0, 0.0999077, -0.0334246, 0.0220203, 0)
+mesh = SubResource("SphereMesh_ka7wq")
+surface_material_override/0 = SubResource("StandardMaterial3D_x5k2b")

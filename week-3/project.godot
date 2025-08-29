@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="week 3"
-run/main_scene="uid://b0rjh368rp8py"
+run/main_scene="uid://duhfmtkqjq3wi"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
