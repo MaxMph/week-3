@@ -11,10 +11,23 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
+	if Input.is_action_just_pressed("esc"):
+		Global.focused = false
+	
+	$"../int_marker".hide()
 	if $Camera3D/RayCast3D.is_colliding():
+		
 		if $Camera3D/RayCast3D.get_collider().is_in_group("power_button"):
+			$"../int_marker".show()
 			if Input.is_action_just_pressed("attack"):
-				$"..".focused = true
+				get_tree().quit()
+		
+		if $Camera3D/RayCast3D.get_collider().is_in_group("keyboard"):
+			$"../int_marker".show()
+			if Input.is_action_just_pressed("attack"):
+				#$"..".focused = true
+				Global.focused = true
 				rotation = Vector3.ZERO
 				$Camera3D.rotation = Vector3.ZERO
 

@@ -1,7 +1,13 @@
 extends Node
 
+var focused = false
+
 var orb_quality = 1
 var spell_strength = 1
+
+var manifestation_level = 1
+var manifestation_time = 10
+var man_div = 1
 
 var crystals = 1
 
